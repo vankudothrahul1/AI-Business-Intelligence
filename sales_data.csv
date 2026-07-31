@@ -1,0 +1,20 @@
+Date,Product,Category,Region,Units Sold,Revenue,Profit,Customer Segment
+2026-01-05,Alpha Laptop,Electronics,North,12,14400,4320,Enterprise
+2026-01-08,Beta Phone,Electronics,South,25,12500,3750,Consumer
+2026-01-12,Omega Monitor,Electronics,East,15,4500,1350,Consumer
+2026-01-15,Gamma Desk,Furniture,West,8,3200,960,Enterprise
+2026-01-20,Alpha Laptop,Electronics,West,18,21600,6480,Enterprise
+2026-01-22,Zeta Chair,Furniture,North,30,6000,1800,SMB
+2026-02-02,Beta Phone,Electronics,East,20,10000,3000,Consumer
+2026-02-05,Omega Monitor,Electronics,South,10,3000,900,SMB
+2026-02-10,Delta Lamp,Furniture,East,50,2500,750,Consumer
+2026-02-14,Alpha Laptop,Electronics,South,15,18000,5400,Enterprise
+2026-02-18,Zeta Chair,Furniture,West,22,4400,1320,SMB
+2026-02-25,Gamma Desk,Furniture,North,10,4000,1200,Enterprise
+2026-03-01,Beta Phone,Electronics,North,35,17500,5250,Consumer
+2026-03-05,Omega Monitor,Electronics,West,12,3600,1080,Consumer
+2026-03-10,Zeta Chair,Furniture,South,25,5000,1500,SMB
+2026-03-15,Alpha Laptop,Electronics,East,10,12000,3600,Enterprise
+2026-03-20,Delta Lamp,Furniture,West,40,2000,600,Consumer
+2026-03-24,Gamma Desk,Furniture,South,15,6000,1800,Enterprise
+2026-03-28,Beta Phone,Electronics,West,30,15000,4500,Consumer

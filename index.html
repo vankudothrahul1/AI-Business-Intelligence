@@ -1,0 +1,395 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AuraBI - AI Business Intelligence Platform</title>
+    <meta name="description" content="AuraBI is a premium AI-powered business intelligence dashboard that provides natural language analytics, NL-to-SQL generation, and interactive data insights.">
+    <link rel="stylesheet" href="index.css">
+    <!-- Lucide Icons CDN -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <!-- Chart.js CDN -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <!-- PapaParse CSV Parser CDN -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/PapaParse/5.4.1/papaparse.min.js"></script>
+</head>
+<body>
+    <div class="app-container">
+        <!-- Mobile Menu Toggle -->
+        <button class="mobile-menu-toggle" id="mobile-menu-toggle" aria-label="Toggle navigation menu">
+            <i data-lucide="menu"></i>
+        </button>
+
+        <!-- Sidebar Navigation -->
+        <aside class="sidebar">
+            <div class="logo-container">
+                <div class="logo-icon">
+                    <i data-lucide="cpu"></i>
+                </div>
+                <span class="logo-text">AuraBI</span>
+            </div>
+            
+            <nav>
+                <ul class="nav-links">
+                    <li class="nav-item active" data-view="dashboard">
+                        <a href="#dashboard">
+                            <i data-lucide="layout-dashboard"></i>
+                            <span>Dashboard</span>
+                        </a>
+                    </li>
+                    <li class="nav-item" data-view="ai-chat">
+                        <a href="#ai-chat">
+                            <i data-lucide="message-square-code"></i>
+                            <span>AI Assistant</span>
+                        </a>
+                    </li>
+                    <li class="nav-item" data-view="data-center">
+                        <a href="#data-center">
+                            <i data-lucide="database"></i>
+                            <span>Data Center</span>
+                        </a>
+                    </li>
+                    <li class="nav-item" data-view="sql-lab">
+                        <a href="#sql-lab">
+                            <i data-lucide="terminal"></i>
+                            <span>SQL Query Lab</span>
+                        </a>
+                    </li>
+                    <li class="nav-item" data-view="report-center">
+                        <a href="#report-center">
+                            <i data-lucide="file-bar-chart"></i>
+                            <span>Report Builder</span>
+                        </a>
+                    </li>
+                </ul>
+            </nav>
+            
+            <div class="sidebar-footer">
+                <div class="user-profile">
+                    <div class="avatar">AN</div>
+                    <div class="user-info">
+                        <span class="user-name">Narasimha Naik</span>
+                        <span class="user-role">Lead BI Analyst</span>
+                    </div>
+                </div>
+            </div>
+        </aside>
+
+        <!-- Main Workspace -->
+        <main class="main-content">
+            <!-- Top Header Bar -->
+            <header class="top-header">
+                <div class="header-title">
+                    <h1 id="view-title">Executive Dashboard</h1>
+                    <p id="view-subtitle">Overview of corporate KPIs, sales performance, and AI predictions</p>
+                </div>
+                <div class="header-actions">
+                    <button class="btn btn-secondary" id="btn-quick-sync">
+                        <i data-lucide="refresh-cw"></i>
+                        <span>Sync Data</span>
+                    </button>
+                    <button class="btn btn-primary" id="btn-ask-ai-quick">
+                        <i data-lucide="sparkles"></i>
+                        <span>Ask Aura AI</span>
+                    </button>
+                </div>
+            </header>
+
+            <!-- Dashboard View -->
+            <section id="view-dashboard" class="view-pane active">
+                <!-- KPI Summary Cards -->
+                <div class="kpi-grid">
+                    <div class="glass-card card-primary kpi-card">
+                        <div class="kpi-header">
+                            <span class="kpi-title">Total Revenue</span>
+                            <div class="kpi-icon primary">
+                                <i data-lucide="dollar-sign"></i>
+                            </div>
+                        </div>
+                        <span class="kpi-value" id="kpi-revenue">$154,600</span>
+                        <span class="kpi-trend trend-up">
+                            <i data-lucide="trending-up"></i>
+                            <span>+14.2% vs last month</span>
+                        </span>
+                    </div>
+
+                    <div class="glass-card card-secondary kpi-card">
+                        <div class="kpi-header">
+                            <span class="kpi-title">Units Sold</span>
+                            <div class="kpi-icon secondary">
+                                <i data-lucide="shopping-bag"></i>
+                            </div>
+                        </div>
+                        <span class="kpi-value" id="kpi-units">384</span>
+                        <span class="kpi-trend trend-up">
+                            <i data-lucide="trending-up"></i>
+                            <span>+8.4% vs last month</span>
+                        </span>
+                    </div>
+
+                    <div class="glass-card card-accent kpi-card">
+                        <div class="kpi-header">
+                            <span class="kpi-title">Avg Profit Margin</span>
+                            <div class="kpi-icon accent">
+                                <i data-lucide="percent"></i>
+                            </div>
+                        </div>
+                        <span class="kpi-value" id="kpi-profit">30.0%</span>
+                        <span class="kpi-trend trend-up">
+                            <i data-lucide="trending-up"></i>
+                            <span>+1.5% margin gain</span>
+                        </span>
+                    </div>
+
+                    <div class="glass-card kpi-card">
+                        <div class="kpi-header">
+                            <span class="kpi-title">Customer Segments</span>
+                            <div class="kpi-icon success">
+                                <i data-lucide="users"></i>
+                            </div>
+                        </div>
+                        <span class="kpi-value" id="kpi-segments">4 Active</span>
+                        <span class="kpi-trend trend-up">
+                            <i data-lucide="trending-up"></i>
+                            <span>Enterprise leading (48%)</span>
+                        </span>
+                    </div>
+                </div>
+
+                <!-- Main Charts Grid -->
+                <div class="chart-grid">
+                    <div class="glass-card">
+                        <div class="chart-card-header">
+                            <span class="chart-card-title">Revenue & Profit Performance</span>
+                            <i data-lucide="more-horizontal" class="text-secondary" style="cursor:pointer"></i>
+                        </div>
+                        <div class="chart-container">
+                            <canvas id="revenueTrendChart"></canvas>
+                        </div>
+                    </div>
+                    <div class="glass-card">
+                        <div class="chart-card-header">
+                            <span class="chart-card-title">Sales by Region</span>
+                            <i data-lucide="more-horizontal" class="text-secondary" style="cursor:pointer"></i>
+                        </div>
+                        <div class="chart-container">
+                            <canvas id="regionShareChart"></canvas>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Secondary Charts Grid -->
+                <div class="chart-grid-bottom">
+                    <div class="glass-card">
+                        <div class="chart-card-header">
+                            <span class="chart-card-title">Product Performance Matrix</span>
+                        </div>
+                        <div class="chart-container">
+                            <canvas id="productBarChart"></canvas>
+                        </div>
+                    </div>
+                    <div class="glass-card">
+                        <div class="chart-card-header">
+                            <span class="chart-card-title">Executive Insights Feed</span>
+                            <span class="trend-up" style="font-size:0.75rem; font-weight:600; display:flex; align-items:center; gap:0.25rem">
+                                <i data-lucide="activity"></i> Live AI analysis
+                            </span>
+                        </div>
+                        <div class="insights-sidebar" id="dashboard-insights-feed">
+                            <!-- Populated dynamically by app.js -->
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- AI Chat Assistant View -->
+            <section id="view-ai-chat" class="view-pane">
+                <div class="ai-view-container">
+                    <div class="glass-card chat-panel">
+                        <div class="chat-messages" id="chat-messages-container">
+                            <!-- Populated dynamically by app.js -->
+                        </div>
+                        <div class="chat-suggestions">
+                            <div class="suggestion-chip" onclick="sendSuggestion('Provide a full revenue summary for the electronics category.')">Electronics Summary</div>
+                            <div class="suggestion-chip" onclick="sendSuggestion('Which customer segment generated the highest profit?')">Highest Profit Segment</div>
+                            <div class="suggestion-chip" onclick="sendSuggestion('Forecast sales trend for next quarter.')">Forecast Sales Trend</div>
+                            <div class="suggestion-chip" onclick="sendSuggestion('Show a comparative table of regions and profit margins.')">Region Margin Table</div>
+                        </div>
+                        <div class="chat-input-area">
+                            <div class="chat-input-wrapper">
+                                <input type="text" class="chat-input" id="chat-user-input" placeholder="Ask Aura AI about sales trends, segments, or forecasts...">
+                            </div>
+                            <button class="btn btn-primary" id="btn-chat-send">
+                                <i data-lucide="send"></i>
+                                <span>Send</span>
+                            </button>
+                        </div>
+                    </div>
+                    <div class="glass-card">
+                        <h3 style="margin-bottom: 1rem; font-size:1.1rem; display:flex; align-items:center; gap:0.5rem">
+                            <i data-lucide="sparkles" class="trend-up"></i>
+                            Autonomous Recommendations
+                        </h3>
+                        <div class="insights-sidebar" id="ai-recommendations-list">
+                            <!-- Populated dynamically -->
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Data Center View -->
+            <section id="view-data-center" class="view-pane">
+                <div class="glass-card" style="margin-bottom: 1.5rem">
+                    <div class="upload-zone" id="csv-upload-zone">
+                        <div class="upload-icon">
+                            <i data-lucide="upload-cloud" style="width:32px; height:32px;"></i>
+                        </div>
+                        <h3>Upload Custom BI Dataset</h3>
+                        <p class="text-secondary" style="font-size:0.9rem">Drag and drop your `sales_data.csv` or any standard business CSV here, or click to browse</p>
+                        <input type="file" id="csv-file-input" accept=".csv" style="display:none">
+                        <button class="btn btn-secondary">Choose File</button>
+                    </div>
+                </div>
+
+                <div class="glass-card" id="data-preview-card" style="display: none;">
+                    <div class="chart-card-header">
+                        <span class="chart-card-title" id="data-preview-title">Parsed Dataset: sales_data.csv</span>
+                        <div style="display:flex; gap: 0.5rem;">
+                            <input type="text" class="search-input" id="table-search" placeholder="Search dataset...">
+                            <button class="btn btn-secondary" id="btn-apply-uploaded-data">
+                                <i data-lucide="play"></i> Apply to Dashboard
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <div class="data-table-container">
+                        <table class="data-table" id="data-viewer-table">
+                            <thead>
+                                <tr id="table-headers">
+                                    <!-- Dynamic -->
+                                </tr>
+                            </thead>
+                            <tbody id="table-body">
+                                <!-- Dynamic -->
+                            </tbody>
+                        </table>
+                    </div>
+                    
+                    <div class="table-controls">
+                        <span class="text-secondary" style="font-size:0.85rem;" id="table-rows-info">Showing 1-10 of 100 rows</span>
+                        <div class="pagination">
+                            <button class="pagination-btn" id="btn-prev-page" disabled><i data-lucide="chevron-left" style="width:16px; height:16px;"></i></button>
+                            <span style="font-size:0.85rem;" id="page-num-indicator">Page 1</span>
+                            <button class="pagination-btn" id="btn-next-page" disabled><i data-lucide="chevron-right" style="width:16px; height:16px;"></i></button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- SQL Query Lab View -->
+            <section id="view-sql-lab" class="view-pane">
+                <div class="sql-workspace">
+                    <aside class="schema-browser">
+                        <div class="schema-title">
+                            <i data-lucide="database" style="color:var(--secondary)"></i>
+                            <span>Corporate Database</span>
+                        </div>
+                        
+                        <div class="schema-table">
+                            <span class="schema-table-name">
+                                <i data-lucide="chevron-down" style="width:14px; height:14px;"></i>
+                                <i data-lucide="table-2" style="width:16px; height:16px; color:var(--primary)"></i>
+                                sales_records
+                            </span>
+                            <ul class="schema-fields">
+                                <li class="schema-field"><span>id</span> <span class="schema-field-type">INT (PK)</span></li>
+                                <li class="schema-field"><span>date</span> <span class="schema-field-type">DATE</span></li>
+                                <li class="schema-field"><span>product</span> <span class="schema-field-type">VARCHAR</span></li>
+                                <li class="schema-field"><span>category</span> <span class="schema-field-type">VARCHAR</span></li>
+                                <li class="schema-field"><span>region</span> <span class="schema-field-type">VARCHAR</span></li>
+                                <li class="schema-field"><span>units_sold</span> <span class="schema-field-type">INT</span></li>
+                                <li class="schema-field"><span>revenue</span> <span class="schema-field-type">DECIMAL</span></li>
+                                <li class="schema-field"><span>profit</span> <span class="schema-field-type">DECIMAL</span></li>
+                                <li class="schema-field"><span>customer_segment</span> <span class="schema-field-type">VARCHAR</span></li>
+                            </ul>
+                        </div>
+                    </aside>
+
+                    <div class="sql-generator">
+                        <div class="glass-card sql-prompt-box">
+                            <h3 style="font-size:1.05rem;">AI SQL Query Writer</h3>
+                            <p class="text-secondary" style="font-size:0.85rem;">Type your query request in natural English. Aura AI will generate the appropriate PostgreSQL query.</p>
+                            <textarea class="sql-textarea" id="sql-prompt-input" placeholder="e.g. 'Show me the total revenue and total profit by customer segment for the electronics category in the West region, sorted by total revenue descending.'"></textarea>
+                            <button class="btn btn-primary" id="btn-generate-sql" style="align-self:flex-end">
+                                <i data-lucide="terminal"></i>
+                                <span>Generate SQL Query</span>
+                            </button>
+                        </div>
+
+                        <div class="glass-card sql-output-card" style="display: none;" id="sql-results-card">
+                            <div class="chart-card-header">
+                                <span class="chart-card-title">Generated SQL Query</span>
+                                <button class="btn btn-secondary btn-sm" id="btn-run-sql-query" style="padding: 0.5rem 1rem;">
+                                    <i data-lucide="play-circle" style="color:var(--success)"></i>
+                                    <span>Execute Query</span>
+                                </button>
+                            </div>
+                            <pre class="sql-code-block" id="sql-code-output"></pre>
+                            
+                            <div class="data-table-container" style="display:none;" id="sql-results-table-container">
+                                <table class="data-table" id="sql-results-table">
+                                    <thead>
+                                        <tr id="sql-table-headers"></tr>
+                                    </thead>
+                                    <tbody id="sql-table-body"></tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Report Center View -->
+            <section id="view-report-center" class="view-pane">
+                <div class="report-grid">
+                    <div class="glass-card report-config">
+                        <h3 style="font-size: 1.1rem; margin-bottom:1rem;">Report Contents</h3>
+                        <div class="checkbox-group">
+                            <label class="checkbox-label">
+                                <input type="checkbox" id="chk-report-header" checked>
+                                <span>Corporate Cover Page</span>
+                            </label>
+                            <label class="checkbox-label">
+                                <input type="checkbox" id="chk-report-kpis" checked>
+                                <span>Core Key Performance Indicators</span>
+                            </label>
+                            <label class="checkbox-label">
+                                <input type="checkbox" id="chk-report-charts" checked>
+                                <span>Sales Trend & Regional Share Charts</span>
+                            </label>
+                            <label class="checkbox-label">
+                                <input type="checkbox" id="chk-report-ai" checked>
+                                <span>AI-Generated Executive Summary</span>
+                            </label>
+                            <label class="checkbox-label">
+                                <input type="checkbox" id="chk-report-table">
+                                <span>Raw Data Ledger Preview</span>
+                            </label>
+                        </div>
+                        <hr style="border: 0; border-top: 1px solid var(--border-color); margin: 1rem 0;">
+                        <button class="btn btn-primary" id="btn-export-pdf" style="width: 100%;">
+                            <i data-lucide="printer"></i>
+                            <span>Export / Print Report</span>
+                        </button>
+                    </div>
+
+                    <div class="report-preview-container" id="report-preview-box">
+                        <!-- Custom compiled preview HTML -->
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+    <script src="app.js"></script>
+</body>
+</html>
